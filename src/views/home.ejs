@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrackerDeadline | Quản lý thông minh</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* Giữ nguyên style cũ, chỉ sửa nội dung */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: linear-gradient(145deg, #f8fafc 0%, #eef2ff 100%); color: #0f172a; line-height: 1.5; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 1rem 2rem; }
+    .navbar { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 0; flex-wrap: wrap; gap: 1rem; }
+    .logo { display: flex; align-items: center; gap: 0.6rem; font-size: 1.6rem; font-weight: 800; color: #3b82f6; }
+    .logo i { font-size: 2rem; }
+    .nav-links { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+    .btn { padding: 0.6rem 1.4rem; border-radius: 40px; font-weight: 600; text-decoration: none; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; border: none; }
+    .btn-outline { background: transparent; border: 1px solid #cbd5e1; color: #1e293b; }
+    .btn-outline:hover { border-color: #3b82f6; color: #3b82f6; background: #f8fafc; transform: translateY(-2px); }
+    .btn-primary { background: #3b82f6; color: white; box-shadow: 0 4px 6px -2px rgba(59,130,246,0.3); }
+    .btn-primary:hover { background: #2563eb; transform: translateY(-2px); }
+    .btn-large { padding: 0.8rem 2rem; font-size: 1rem; }
+    .hero { display: flex; align-items: center; justify-content: space-between; gap: 3rem; margin: 3rem 0 4rem; flex-wrap: wrap; }
+    .hero-content { flex: 1; min-width: 280px; }
+    .hero-title { font-size: 3.2rem; font-weight: 800; line-height: 1.2; background: linear-gradient(135deg, #1e293b, #3b82f6, #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 1rem; }
+    .hero-highlight { background: linear-gradient(120deg, #d9f99d, #bef264); padding: 0 0.2rem; border-radius: 8px; color: #0f172a; display: inline-block; }
+    .hero-sub { font-size: 1.1rem; color: #475569; margin: 1.5rem 0 2rem; max-width: 550px; }
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .feature-list { display: flex; gap: 1.8rem; flex-wrap: wrap; margin-top: 1rem; }
+    .feature-item { display: flex; align-items: center; gap: 0.6rem; color: #334155; font-weight: 500; background: rgba(255,255,255,0.6); backdrop-filter: blur(4px); padding: 0.4rem 1rem; border-radius: 40px; }
+    .feature-item i { color: #3b82f6; font-size: 1.2rem; }
+    .hero-image { flex: 1; text-align: center; background: rgba(59,130,246,0.05); border-radius: 40px; padding: 1rem; }
+    .hero-image i { font-size: 12rem; color: #3b82f6; filter: drop-shadow(0 20px 25px -10px rgba(0,0,0,0.1)); transition: transform 0.3s; }
+    .stats-section { background: white; border-radius: 2rem; padding: 2rem; margin: 2rem 0; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05); display: flex; justify-content: space-around; flex-wrap: wrap; gap: 2rem; text-align: center; border: 1px solid #e2e8f0; }
+    .stat-card { flex: 1; }
+    .stat-number { font-size: 2rem; font-weight: 800; color: #3b82f6; }
+    .stat-label { color: #475569; font-weight: 500; }
+    .footer { text-align: center; margin-top: 4rem; padding: 2rem 0; border-top: 1px solid #e2e8f0; color: #64748b; font-size: 0.85rem; }
+    @media (max-width: 768px) { .container { padding: 1rem; } .hero-title { font-size: 2.2rem; } .hero-image i { font-size: 6rem; } .navbar { flex-direction: column; } .nav-links { justify-content: center; } }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="navbar">
+    <div class="logo"><i class="fas fa-hourglass-half"></i> <span>TrackerDeadline</span></div>
+    <div class="nav-links">
+      <% if (user) { %>
+        <a href="/deadlines" class="btn-outline"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="/users/logout" class="btn-outline"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      <% } else { %>
+        <a href="/users/login" class="btn-outline"><i class="fas fa-key"></i> Đăng nhập</a>
+        <a href="/users/register" class="btn-primary"><i class="fas fa-user-plus"></i> Đăng ký miễn phí</a>
+      <% } %>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Quản lý deadline <br><span class="hero-highlight">thông minh & hiệu quả</span></h1>
+      <p class="hero-sub">Sắp xếp công việc theo mức độ ưu tiên, theo dõi hạn chót trực quan. Không bao giờ bỏ lỡ bất kỳ deadline nào nữa.</p>
+      <div class="hero-buttons">
+        <a href="/users/register" class="btn btn-primary btn-large"><i class="fas fa-rocket"></i> Bắt đầu ngay</a>
+        <a href="/users/login" class="btn btn-outline btn-large"><i class="fas fa-sign-in-alt"></i> Đăng nhập</a>
+      </div>
+      <div class="feature-list">
+        <div class="feature-item"><i class="fas fa-chart-line"></i> Ưu tiên thông minh</div>
+        <div class="feature-item"><i class="fas fa-bell"></i> Nhắc nhở hạn chót</div>
+        <div class="feature-item"><i class="fas fa-tasks"></i> Theo dõi tiến độ</div>
+      </div>
+    </div>
+    <div class="hero-image"><i class="fas fa-calendar-check"></i></div>
+  </div>
+
+  <div class="stats-section">
+    <div class="stat-card"><div class="stat-number">1000+</div><div class="stat-label">Deadline được quản lý</div></div>
+    <div class="stat-card"><div class="stat-number">95%</div><div class="stat-label">Người dùng hài lòng</div></div>
+    <div class="stat-card"><div class="stat-number">24/7</div><div class="stat-label">Hoạt động liên tục</div></div>
+  </div>
+
+  <div class="footer"><p>© 2025 TrackerDeadline. Thiết kế hiện đại, tập trung vào hiệu suất.</p></div>
+</div>
+</body>
+</html>

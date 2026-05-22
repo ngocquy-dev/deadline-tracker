@@ -1,0 +1,79 @@
+<% layout('layouts/main') %>
+
+<div class="page-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+  <div>
+    <h1>Deadlines của bạn</h1>
+    <p><%= totalItems %> deadline · sắp xếp theo <%= query.sort === 'priority' ? 'ưu tiên' : 'thời gian' %></p>
+  </div>
+  <a href="/deadlines/create" class="btn btn-primary"><i class="fas fa-plus"></i> Tạo mới</a>
+</div>
+
+<!-- Thanh tìm kiếm và filter -->
+<div class="search-and-filters" style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-bottom: 1.5rem;">
+  <form method="GET" action="/deadlines" style="display: flex; gap: 8px; flex: 2; min-width: 200px;">
+    <div style="position: relative; flex: 1;">
+      <i class="fas fa-search" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #94a3b8;"></i>
+      <input type="text" name="search" placeholder="Tìm theo tiêu đề hoặc mô tả..." 
+        value="<%= query.search || '' %>"
+        style="width: 100%; padding: 8px 12px 8px 36px; border-radius: 40px; border: 1px solid #cbd5e1;">
+    </div>
+    <button type="submit" class="btn-primary" style="padding: 8px 16px;">Tìm</button>
+    <% if (query.search) { %>
+      <a href="/deadlines" class="btn-outline" style="padding: 8px 16px;"><i class="fas fa-times"></i> Xóa</a>
+    <% } %>
+  </form>
+  <div class="filter-bar" style="display: flex; gap: 8px; flex-wrap: wrap;">
+    <select onchange="applyFilter('sort', this.value)" class="btn-outline" style="padding: 8px 16px;">
+      <option value="dueDate" <%= query.sort !== 'priority' ? 'selected' : '' %>>📅 Theo thời gian</option>
+      <option value="priority" <%= query.sort === 'priority' ? 'selected' : '' %>>🔥 Theo ưu tiên</option>
+    </select>
+    <select onchange="applyFilter('priority', this.value)" class="btn-outline" style="padding: 8px 16px;">
+      <option value="">Tất cả mức độ</option>
+      <option value="critical" <%= query.priority === 'critical' ? 'selected' : '' %>>🔴 Khẩn cấp</option>
+      <option value="high" <%= query.priority === 'high' ? 'selected' : '' %>>🟠 Cao</option>
+      <option value="medium" <%= query.priority === 'medium' ? 'selected' : '' %>>🔵 Trung bình</option>
+      <option value="low" <%= query.priority === 'low' ? 'selected' : '' %>>🟢 Thấp</option>
+    </select>
+    <select onchange="applyFilter('status', this.value)" class="btn-outline" style="padding: 8px 16px;">
+      <option value="">Tất cả trạng thái</option>
+      <option value="pending" <%= query.status === 'pending' ? 'selected' : '' %>>Chờ xử lý</option>
+      <option value="in-progress" <%= query.status === 'in-progress' ? 'selected' : '' %>>Đang làm</option>
+      <option value="overdue" <%= query.status === 'overdue' ? 'selected' : '' %>>Quá hạn</option>
+      <option value="completed" <%= query.status === 'completed' ? 'selected' : '' %>>Hoàn thành</option>
+    </select>
+  </div>
+</div>
+
+<% if (deadlines.length === 0) { %>
+  <div class="empty-state">
+    <div class="icon">📭</div>
+    <p>Không có deadline nào. Tạo một deadline mới để bắt đầu!</p>
+    <a href="/deadlines/create" class="btn btn-primary">Tạo ngay</a>
+  </div>
+<% } else { %>
+  <div class="deadline-grid">
+    <% deadlines.forEach(dl => { %>
+      <%- include('../components/deadlineCard', { deadline: dl }) %>
+    <% }) %>
+  </div>
+<% } %>
+
+<% if (typeof totalPages !== 'undefined' && totalPages > 1) { %>
+  <div class="pagination" style="display: flex; justify-content: center; gap: 8px; margin-top: 2rem;">
+    <% for (let i = 1; i <= totalPages; i++) { %>
+      <a href="?page=<%= i %><%= query.search ? '&search=' + encodeURIComponent(query.search) : '' %><%= query.priority ? '&priority=' + query.priority : '' %><%= query.status ? '&status=' + query.status : '' %><%= query.sort ? '&sort=' + query.sort : '' %>"
+         style="padding: 6px 12px; border-radius: 20px; background: <%= currentPage == i ? '#3b82f6' : '#e2e8f0' %>; color: <%= currentPage == i ? 'white' : '#1e293b' %>; text-decoration: none;">
+        <%= i %>
+      </a>
+    <% } %>
+  </div>
+<% } %>
+
+<script>
+function applyFilter(key, value) {
+  const params = new URLSearchParams(window.location.search);
+  if (value) params.set(key, value);
+  else params.delete(key);
+  window.location.href = '/deadlines?' + params.toString();
+}
+</script>

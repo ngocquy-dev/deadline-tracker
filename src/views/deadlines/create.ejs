@@ -1,0 +1,53 @@
+<% layout('layouts/main') %>
+
+<div class="page-header">
+  <div>
+    <h1>Tạo Deadline mới</h1>
+    <p>Điền thông tin để theo dõi hạn chót của bạn</p>
+  </div>
+  <a href="/deadlines" class="btn btn-outline">← Quay lại</a>
+</div>
+
+<%- include('../components/flash') %>
+
+<div class="form-card">
+  <form action="/deadlines/create" method="POST">
+
+    <div class="form-group">
+      <label>Tiêu đề *</label>
+      <input type="text" name="title" placeholder="VD: Nộp báo cáo tháng 5" required>
+    </div>
+
+    <div class="form-group">
+      <label>Mô tả</label>
+      <textarea name="description" rows="3" placeholder="Chi tiết về deadline này..."></textarea>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+      <div class="form-group">
+        <label>Hạn chót *</label>
+        <input type="datetime-local" name="dueDate" required>
+      </div>
+      <div class="form-group">
+        <label>Danh mục</label>
+        <input type="text" name="category" placeholder="VD: Công việc, Học tập...">
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+      <div class="form-group">
+        <label>Mức độ ưu tiên</label>
+        <select name="priority">
+          <option value="low">🟢 Thấp</option>
+          <option value="medium" selected>🔵 Trung bình</option>
+          <option value="high">🟠 Cao</option>
+          <option value="critical">🔴 Khẩn cấp</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;">
+      Tạo Deadline
+    </button>
+  </form>
+</div>

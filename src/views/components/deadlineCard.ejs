@@ -1,0 +1,38 @@
+<%
+  const now = new Date();
+  const daysLeft = Math.ceil((new Date(deadline.dueDate) - now) / (1000 * 60 * 60 * 24));
+  const dueStr = new Date(deadline.dueDate).toLocaleDateString('vi-VN');
+
+  let daysClass = 'ok';
+  let daysText = `Còn ${daysLeft} ngày`;
+  if (daysLeft < 0) { daysClass = 'urgent'; daysText = `Quá hạn ${Math.abs(daysLeft)} ngày`; }
+  else if (daysLeft <= 3) { daysClass = 'urgent'; }
+  else if (daysLeft <= 7) { daysClass = 'soon'; }
+%>
+
+<div class="deadline-card <%= deadline.priority %>">
+  <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
+    <%- include('./priorityBadge', { priority: deadline.priority }) %>
+    <span class="badge badge-<%= deadline.status %>"><%= deadline.status %></span>
+  </div>
+
+  <h3 class="card-title"><%= deadline.title %></h3>
+
+  <% if (deadline.description) { %>
+    <p class="card-desc"><%= deadline.description.substring(0, 80) %><%= deadline.description.length > 80 ? '…' : '' %></p>
+  <% } %>
+
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px;">
+    <div>
+      <div class="card-date"><i class="far fa-calendar-alt"></i> <%= dueStr %></div>
+      <div class="days-left <%= daysClass %>"><i class="far fa-hourglass"></i> <%= daysText %></div>
+    </div>
+    <div class="card-actions">
+      <a href="/deadlines/edit/<%= deadline._id %>" class="btn btn-outline" style="padding:6px 12px; font-size:0.78rem;"><i class="fas fa-edit"></i> Sửa</a>
+      <form action="/deadlines/delete/<%= deadline._id %>?_method=DELETE" method="POST" style="display:inline"
+            onsubmit="return confirm('Bạn có chắc muốn xóa deadline này?');">
+        <button type="submit" class="btn btn-danger" style="padding:6px 12px; font-size:0.78rem;"><i class="fas fa-trash-alt"></i> Xóa</button>
+      </form>
+    </div>
+  </div>
+</div>

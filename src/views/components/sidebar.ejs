@@ -1,0 +1,33 @@
+<aside class="sidebar">
+  <div class="logo-area">
+    <i class="fas fa-hourglass-half logo-icon"></i>
+    <span>TrackerDeadline</span>
+  </div>
+  <div class="nav-links">
+    <a href="/deadlines" class="<%= typeof currentPage !== 'undefined' && currentPage === 'deadlines' ? 'active' : '' %>">
+      <i class="fas fa-tasks"></i> Tất cả Deadline
+    </a>
+    <a href="/deadlines?status=pending">
+      <i class="fas fa-clock"></i> Chờ xử lý
+    </a>
+    <a href="/deadlines?status=in-progress">
+      <i class="fas fa-spinner"></i> Đang làm
+    </a>
+    <a href="/deadlines?status=overdue">
+      <i class="fas fa-exclamation-triangle"></i> Quá hạn
+    </a>
+    <a href="/deadlines?status=completed">
+      <i class="fas fa-check-circle"></i> Hoàn thành
+    </a>
+    <hr style="border: none; border-top: 1px solid var(--border); margin: 12px 0;">
+    <a href="/deadlines?sort=priority">
+      <i class="fas fa-fire"></i> Ưu tiên cao nhất
+    </a>
+    <a href="/deadlines?sort=dueDate">
+      <i class="fas fa-calendar-alt"></i> Gần hết hạn
+    </a>
+    <a href="/deadlines/create" style="margin-top: 16px; background: rgba(91,127,255,0.1); color: var(--accent); border: 1px solid rgba(91,127,255,0.3);">
+      <i class="fas fa-plus-circle"></i> Tạo Deadline
+    </a>
+  </div>
+</aside>

@@ -1,0 +1,11 @@
+<%
+  const priorityMap = {
+    critical: 'Khẩn cấp',
+    high: 'Cao',
+    medium: 'Trung bình',
+    low: 'Thấp'
+  };
+%>
+<span class="badge badge-<%= priority %>">
+  <%= priorityMap[priority] || priority %>
+</span>
